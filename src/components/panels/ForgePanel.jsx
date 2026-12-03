@@ -7,6 +7,7 @@ import {
 import { TOKENS } from "../../styles/tokens";
 import { getTodayStr, daysBetween } from "../../utils";
 import { getProgramDay } from "../../data/forgePrograms";
+import { Emoji } from "../shared/Emoji";
 
 const DEFAULT_HABITS = [
   { id: "smoking",       label: "Smoking",       icon: "🚬", color: "#EF4444" },
@@ -19,6 +20,7 @@ const DEFAULT_HABITS = [
   { id: "caffeine",      label: "Caffeine",      icon: "☕", color: "#78716C" },
   { id: "weed",          label: "Weed",          icon: "🌿", color: "#22C55E" },
   { id: "gambling",      label: "Gambling",      icon: "🎰", color: "#EAB308" },
+  { id: "impulse_spending", label: "Impulse Spending", icon: "💸", color: "#34D399" },
 ];
 
 const MILESTONES = [
@@ -101,6 +103,16 @@ const HABIT_MILESTONES = {
     21: "Sleep architecture normalized. Anxiety levels lower.",
     30: "Blood pressure dropped. Energy steady all day.",
   },
+  impulse_spending: {
+    1: "The dopamine hit of buying fades in minutes — the money stays gone for good. Day one of keeping it.",
+    3: "You're learning the pause. Most impulse buys die if you just sleep on them once.",
+    7: "One week of intentional spending. Notice the subscriptions and 'deals' that were quietly draining you.",
+    14: "Two weeks. The urge to buy-to-feel-better is weakening. Your savings are doing the opposite of a subscription.",
+    21: "Three weeks rewires the habit loop. 'Do I need it, or do I just want the hit?' is becoming automatic.",
+    30: "One month. Run the numbers — the money not spent is real freedom you can see in your balance.",
+    60: "Two months. You've broken the link between boredom/stress and the checkout button.",
+    90: "Ninety days. Intentional spending is now your default. This compounds for the rest of your life.",
+  },
 };
 
 const IMPACT_CONFIG = {
@@ -114,6 +126,7 @@ const IMPACT_CONFIG = {
   junkfood:       { label: "bad meals skipped",   perDay: 1,   moneyPerUnit: 8,    icon: "🍔" },
   vaping:         { label: "pods skipped",        perDay: 0.5, moneyPerUnit: 8,    icon: "💨" },
   caffeine:       { label: "cups skipped",        perDay: 3,   moneyPerUnit: 4,    icon: "☕" },
+  impulse_spending: { label: "impulse buys avoided", perDay: 1, moneyPerUnit: 25, icon: "💸" },
 };
 
 function getPhase(days) {
@@ -268,7 +281,7 @@ export default function ForgePanel({ state, save, onClose }) {
                 {availableHabits.map((habit) => (
                   <div key={habit.id} style={styles.startCard}>
                     <div style={styles.startLeft}>
-                      <span style={{ fontSize: 24 }}>{habit.icon}</span>
+                      <Emoji e={habit.icon} size={42} />
                       <span style={styles.startLabel}>{habit.label}</span>
                     </div>
                     {expandedGoal === habit.id ? (
@@ -367,7 +380,7 @@ function TrackerCard({ habit, goal, onRelapse, onExtend }) {
     <div style={styles.habitCard}>
       <div style={styles.habitTop}>
         <div style={styles.habitLeft}>
-          <span style={{ fontSize: 28 }}>{habit.icon}</span>
+          <Emoji e={habit.icon} size={64} />
           <div>
             <div style={styles.habitLabel}>{habit.label}</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
@@ -428,7 +441,7 @@ function TrackerCard({ habit, goal, onRelapse, onExtend }) {
         <div style={{ ...styles.impactRow, background: `${habit.color}08`, borderColor: `${habit.color}18` }}>
           <div style={styles.impactStat}>
             <div style={{ ...styles.impactValue, color: habit.color }}>{units.toLocaleString()}</div>
-            <div style={styles.impactLabel}>{impact.icon} {impact.label}</div>
+            <div style={styles.impactLabel}><Emoji e={impact.icon} size="1.1em" /> {impact.label}</div>
           </div>
           {money !== null && (
             <div style={styles.impactStat}>
@@ -577,7 +590,7 @@ function JournalTab({ journals, filter, setFilter, state, save }) {
           <div key={i} style={styles.journalEntry}>
             <div style={styles.journalEntryHeader}>
               <div style={styles.journalEntryMeta}>
-                <span style={{ fontSize: 16 }}>{tr?.icon || "📝"}</span>
+                <Emoji e={tr?.icon || "📝"} size={20} />
                 <div>
                   <div style={styles.journalTracker}>{tr?.label || entry.tracker}</div>
                   <div style={styles.journalDate}>{entry.date}</div>
@@ -613,7 +626,9 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: TOKENS.space[3],
-    padding: TOKENS.space[5],
+    paddingRight: TOKENS.space[5],
+    paddingBottom: TOKENS.space[5],
+    paddingLeft: TOKENS.space[5],
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -659,7 +674,7 @@ const styles = {
     color: TOKENS.color.text,
   },
   tabBadge: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: TOKENS.font.weight.bold,
     background: TOKENS.color.surface,
     color: TOKENS.color.textSecondary,
@@ -791,7 +806,7 @@ const styles = {
     fontWeight: TOKENS.font.weight.heavy,
   },
   impactLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: TOKENS.color.textTertiary,
     marginTop: 1,
     display: "flex",
@@ -826,7 +841,7 @@ const styles = {
     marginBottom: TOKENS.space[3],
   },
   tipPhase: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: TOKENS.font.weight.bold,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -867,7 +882,7 @@ const styles = {
     justifyContent: "center",
   },
   dotLabel: {
-    fontSize: 9,
+    fontSize: 10,
     fontWeight: TOKENS.font.weight.medium,
     textAlign: "center",
   },
@@ -963,7 +978,7 @@ const styles = {
     padding: "8px 16px",
     borderRadius: TOKENS.radius.md,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: TOKENS.color.bg,
     fontSize: TOKENS.font.size.xs,
     fontWeight: TOKENS.font.weight.bold,
@@ -1114,7 +1129,7 @@ const styles = {
     padding: "14px",
     borderRadius: TOKENS.radius.lg,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: TOKENS.color.bg,
     fontSize: TOKENS.font.size.md,
     fontWeight: TOKENS.font.weight.bold,

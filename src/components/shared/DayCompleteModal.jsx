@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Flame, Sparkles } from "lucide-react";
+
 import { TOKENS } from "../../styles/tokens";
+import { Emoji } from "./Emoji";
 
 export default function DayCompleteModal({ day, xpEarned, streak, onDismiss }) {
   if (!day) return null;
@@ -30,7 +31,7 @@ export default function DayCompleteModal({ day, xpEarned, streak, onDismiss }) {
             transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.1 }}
             style={styles.badge}
           >
-            <Sparkles size={36} color="#fff" strokeWidth={2.4} />
+            <Emoji e="🎉" size={68} />
           </motion.div>
 
           <div style={styles.kicker}>DAY COMPLETE</div>
@@ -44,7 +45,7 @@ export default function DayCompleteModal({ day, xpEarned, streak, onDismiss }) {
             </div>
             <div style={styles.stat}>
               <div style={{ ...styles.statVal, color: "#F97316", display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}>
-                <Flame size={20} color="#F97316" fill="#F97316" /> {streak}
+                <Emoji e="🔥" size={26} label="" /> {streak}
               </div>
               <div style={styles.statLabel}>day streak</div>
             </div>
@@ -67,7 +68,7 @@ const styles = {
   card: {
     position: "relative",
     width: "100%", maxWidth: 340,
-    background: "#fff",
+    background: TOKENS.color.surfaceElevated,
     borderRadius: TOKENS.radius.xl,
     padding: "56px 28px 28px",
     textAlign: "center",
@@ -89,7 +90,7 @@ const styles = {
     position: "relative", zIndex: 1,
   },
   kicker: {
-    fontSize: 11, fontWeight: 900,
+    fontSize: 12, fontWeight: 900,
     color: "#7C5CFC", letterSpacing: 1.5,
     marginBottom: 4,
   },
@@ -119,7 +120,7 @@ const styles = {
     fontWeight: 900,
   },
   statLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: TOKENS.color.textTertiary,
     marginTop: 4,
     fontWeight: TOKENS.font.weight.semibold,
@@ -132,7 +133,7 @@ const styles = {
     padding: "14px",
     borderRadius: TOKENS.radius.lg,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: "#fff",
     fontSize: TOKENS.font.size.md,
     fontWeight: TOKENS.font.weight.bold,

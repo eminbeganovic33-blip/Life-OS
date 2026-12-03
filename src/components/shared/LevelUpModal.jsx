@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronsUp, Crown } from "lucide-react";
+
 import { TOKENS } from "../../styles/tokens";
+import { Emoji } from "./Emoji";
 import { LEVELS } from "../../data/constants";
 
 export default function LevelUpModal({ level, onDismiss }) {
@@ -42,8 +43,8 @@ export default function LevelUpModal({ level, onDismiss }) {
             }}
           >
             {level >= 12
-              ? <Crown size={40} color="#fff" strokeWidth={2.2} />
-              : <ChevronsUp size={40} color="#fff" strokeWidth={2.4} />}
+              ? <Emoji e="👑" size={68} />
+              : <Emoji e="🚀" size={68} />}
           </motion.div>
 
           <div style={{ ...styles.kicker, color: accent }}>LEVEL UP</div>
@@ -75,7 +76,7 @@ const styles = {
   card: {
     position: "relative",
     width: "100%", maxWidth: 340,
-    background: "#fff",
+    background: TOKENS.color.surfaceElevated,
     borderRadius: TOKENS.radius.xl,
     padding: "56px 28px 28px",
     textAlign: "center",
@@ -94,7 +95,7 @@ const styles = {
     position: "relative", zIndex: 1,
   },
   kicker: {
-    fontSize: 11, fontWeight: 900,
+    fontSize: 12, fontWeight: 900,
     letterSpacing: 1.5, marginBottom: 4,
   },
   title: {

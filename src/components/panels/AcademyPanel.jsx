@@ -7,6 +7,7 @@ import { LEVELS } from "../../data/constants";
 import { daysBetween } from "../../utils";
 import { useToast } from "../shared/Toast";
 import { feedback } from "../../utils/audio";
+import { Emoji } from "../shared/Emoji";
 
 function getUserLevel(xp) {
   let lvl = 0;
@@ -113,7 +114,7 @@ export default function AcademyPanel({ state, save, onClose }) {
             transition={{ type: "spring", stiffness: 200, damping: 14 }}
             style={styles.completeIcon}
           >
-            {justCompleted.icon}
+            <Emoji e={justCompleted.icon} size="1.1em" />
           </motion.div>
           <div style={styles.completeKicker}>COURSE COMPLETE</div>
           <div style={styles.completeTitle}>{justCompleted.title}</div>
@@ -154,7 +155,7 @@ export default function AcademyPanel({ state, save, onClose }) {
             <ChevronLeft size={20} color={TOKENS.color.text} />
           </button>
           <div style={{ flex: 1 }}>
-            <div style={styles.courseTitle}>{selectedCourse.icon} {selectedCourse.title}</div>
+            <div style={styles.courseTitle}><Emoji e={selectedCourse.icon} size="1.1em" /> {selectedCourse.title}</div>
             <div style={styles.stepCounter}>Step {activeStep + 1} of {totalSteps} — {completedSteps} done</div>
           </div>
         </div>
@@ -259,9 +260,9 @@ export default function AcademyPanel({ state, save, onClose }) {
               <div style={{
                 ...styles.courseIcon,
                 background: done ? "rgba(34,197,94,0.10)" : inProgress ? "rgba(124,92,252,0.08)" : "transparent",
-                borderRadius: 12,
+                borderRadius: TOKENS.radius.lg,
               }}>
-                {course.icon}
+                <Emoji e={course.icon} size={44} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={styles.courseName}>{course.title}</div>
@@ -347,7 +348,9 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: TOKENS.space[3],
-    padding: `${TOKENS.space[5]}px ${TOKENS.space[5]}px`,
+    paddingRight: `${TOKENS.space[5]}px`,
+    paddingBottom: `${TOKENS.space[5]}px`,
+    paddingLeft: `${TOKENS.space[5]}px`,
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -396,8 +399,8 @@ const styles = {
   },
   courseIcon: {
     fontSize: 28,
-    width: 44,
-    height: 44,
+    width: 64,
+    height: 64,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -452,16 +455,16 @@ const styles = {
     background: "rgba(34,197,94,0.12)",
     color: "#16A34A",
     borderRadius: TOKENS.radius.full,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: 900,
     letterSpacing: 0.6,
   },
   progressMeta: {
-    fontSize: 11,
+    fontSize: 12,
     letterSpacing: 0.2,
   },
   notStartedMeta: {
-    fontSize: 11,
+    fontSize: 12,
     color: TOKENS.color.textTertiary,
     fontWeight: TOKENS.font.weight.medium,
   },
@@ -482,7 +485,7 @@ const styles = {
     filter: "drop-shadow(0 8px 24px rgba(34,197,94,0.30))",
   },
   completeKicker: {
-    fontSize: 11, fontWeight: 900, color: "#16A34A",
+    fontSize: 12, fontWeight: 900, color: "#16A34A",
     letterSpacing: 1.5, marginBottom: TOKENS.space[2],
   },
   completeTitle: {
@@ -505,7 +508,7 @@ const styles = {
   },
   completeContinue: {
     padding: "12px 24px", borderRadius: TOKENS.radius.full,
-    background: TOKENS.color.text, color: "#fff",
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press, color: "#fff",
     border: "none", cursor: "pointer",
     fontSize: TOKENS.font.size.sm, fontWeight: TOKENS.font.weight.bold,
   },

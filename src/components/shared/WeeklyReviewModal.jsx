@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BarChart3 } from "lucide-react";
 import { TOKENS } from "../../styles/tokens";
 import { CATEGORIES } from "../../data/categories";
 import { dateToLocalDayKey } from "../../utils/helpers";
+import { Emoji } from "./Emoji";
 
 function getWeekDates() {
   const dates = [];
@@ -23,7 +23,6 @@ export default function WeeklyReviewModal({ state, onDismiss }) {
 
   const stats = useMemo(() => {
     let daysCompleted = 0;
-    let totalXp = 0;
     let questsCompleted = 0;
     const categoryHits = {};
 
@@ -37,11 +36,6 @@ export default function WeeklyReviewModal({ state, onDismiss }) {
         if (!cat) return;
         categoryHits[cat] = (categoryHits[cat] || 0) + 1;
       });
-    });
-
-    weekDates.forEach((date) => {
-      const mood = state.moods?.[date];
-      if (mood !== undefined) totalXp += 0;
     });
 
     const topCategory = Object.entries(categoryHits).sort((a, b) => b[1] - a[1])[0];
@@ -76,7 +70,7 @@ export default function WeeklyReviewModal({ state, onDismiss }) {
             transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.1 }}
             style={styles.badge}
           >
-            <BarChart3 size={32} color="#fff" strokeWidth={2.4} />
+            <Emoji e="📈" size={60} />
           </motion.div>
           <div style={styles.kicker}>WEEKLY REVIEW</div>
           <div style={styles.title}>Here's your week</div>
@@ -111,7 +105,7 @@ export default function WeeklyReviewModal({ state, onDismiss }) {
 
           {stats.topDomain && (
             <div style={styles.highlight}>
-              Top domain: {stats.topDomain.icon} {stats.topDomain.label}
+              Top domain: <Emoji e={stats.topDomain.icon} size="1.1em" /> {stats.topDomain.label}
             </div>
           )}
 
@@ -137,7 +131,7 @@ const styles = {
     position: "relative",
     width: "100%",
     maxWidth: 340,
-    background: "#fff",
+    background: TOKENS.color.surfaceElevated,
     borderRadius: TOKENS.radius.xl,
     padding: "56px 24px 24px",
     textAlign: "center",
@@ -159,7 +153,7 @@ const styles = {
     position: "relative", zIndex: 1,
   },
   kicker: {
-    fontSize: 11, fontWeight: 900,
+    fontSize: 12, fontWeight: 900,
     color: "#3B82F6", letterSpacing: 1.5,
     marginBottom: 4,
   },
@@ -188,7 +182,7 @@ const styles = {
     borderRadius: TOKENS.radius.full,
   },
   dayName: {
-    fontSize: 10,
+    fontSize: 11,
     color: TOKENS.color.textTertiary,
     fontWeight: TOKENS.font.weight.medium,
   },
@@ -227,7 +221,7 @@ const styles = {
     padding: "14px",
     borderRadius: TOKENS.radius.lg,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: "#fff",
     fontSize: TOKENS.font.size.md,
     fontWeight: TOKENS.font.weight.bold,

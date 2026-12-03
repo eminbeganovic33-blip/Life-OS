@@ -5,6 +5,7 @@ import { TOKENS } from "../../styles/tokens";
 import { BOOKS, BOOK_CATEGORIES } from "../../data/bookLibrary";
 import { useToast } from "../shared/Toast";
 import { feedback } from "../../utils/audio";
+import { Emoji } from "../shared/Emoji";
 
 export default function BookLibraryPanel({ state, save, onClose }) {
   const [selectedBook, setSelectedBook] = useState(null);
@@ -98,7 +99,7 @@ export default function BookLibraryPanel({ state, save, onClose }) {
               boxShadow: `0 12px 36px ${justFinished.coverColor}50`,
             }}
           >
-            <span style={{ fontSize: 56 }}>{justFinished.icon}</span>
+            <Emoji e={justFinished.icon} size={96} />
           </motion.div>
           <div style={{ ...styles.bookCompleteKicker, color: justFinished.coverColor }}>BOOK COMPLETE</div>
           <div style={styles.bookCompleteTitle}>{justFinished.title}</div>
@@ -150,7 +151,7 @@ export default function BookLibraryPanel({ state, save, onClose }) {
         <div style={styles.body}>
           <div style={{ ...styles.bookHero, background: `${book.coverColor}12` }}>
             <div style={{ ...styles.coverIcon, background: book.coverColor }}>
-              <span style={{ fontSize: 40 }}>{book.icon}</span>
+              <Emoji e={book.icon} size={70} />
             </div>
             <div style={styles.bookTitle}>{book.title}</div>
             <div style={styles.bookAuthor}>by {book.author}</div>
@@ -240,7 +241,7 @@ export default function BookLibraryPanel({ state, save, onClose }) {
               color: category === cat.id ? "#fff" : TOKENS.color.textSecondary,
             }}
           >
-            {cat.icon} {cat.label}
+            <Emoji e={cat.icon} size="1.1em" /> {cat.label}
           </button>
         ))}
       </div>
@@ -248,7 +249,7 @@ export default function BookLibraryPanel({ state, save, onClose }) {
       <div style={styles.body}>
         {filteredBooks.length === 0 ? (
           <div style={styles.empty}>
-            <div style={styles.emptyIcon}>📚</div>
+            <div style={styles.emptyIcon}><Emoji e="📚" size="1.1em" /></div>
             <div style={styles.emptyTitle}>No books match</div>
             <div style={styles.emptyBody}>Try a different category or clear your search.</div>
           </div>
@@ -278,7 +279,7 @@ export default function BookLibraryPanel({ state, save, onClose }) {
                 }}
               >
                 <div style={{ ...styles.bookIcon, background: book.coverColor }}>
-                  <span style={{ fontSize: 22 }}>{book.icon}</span>
+                  <Emoji e={book.icon} size={38} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0, textAlign: "left" }}>
                   <div style={styles.rowTitle}>{book.title}</div>
@@ -336,12 +337,14 @@ const styles = {
   },
   header: {
     display: "flex", alignItems: "center", gap: TOKENS.space[3],
-    padding: TOKENS.space[5],
+    paddingRight: TOKENS.space[5],
+    paddingBottom: TOKENS.space[5],
+    paddingLeft: TOKENS.space[5],
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1, borderBottomStyle: "solid",
     borderBottomColor: TOKENS.color.border,
   },
-  backBtn: { background: "none", border: "none", cursor: "pointer", padding: 4 },
+  backBtn: { background: "none", border: "none", cursor: "pointer", padding: 10, margin: -6, display: "flex", alignItems: "center", justifyContent: "center" },
   title: {
     fontSize: TOKENS.font.size.lg, fontWeight: TOKENS.font.weight.bold,
     color: TOKENS.color.text,
@@ -371,7 +374,7 @@ const styles = {
     textAlign: "center", padding: `${TOKENS.space[9]}px ${TOKENS.space[5]}px`,
   },
   emptyIcon: {
-    fontSize: 48, marginBottom: TOKENS.space[3], opacity: 0.6,
+    fontSize: 80, marginBottom: TOKENS.space[3],
   },
   emptyTitle: {
     fontSize: TOKENS.font.size.md,
@@ -419,16 +422,16 @@ const styles = {
     height: 4, borderRadius: 2, transition: "background 0.3s ease",
   },
   bookMetaRow: {
-    marginTop: 4, fontSize: 11, fontWeight: TOKENS.font.weight.semibold,
+    marginTop: 4, fontSize: 12, fontWeight: TOKENS.font.weight.semibold,
   },
   bookCompleteBadge: {
     display: "inline-flex", alignItems: "center", gap: 4,
     padding: "3px 8px", borderRadius: TOKENS.radius.full,
-    fontSize: 10, fontWeight: 900, letterSpacing: 0.6,
+    fontSize: 11, fontWeight: 900, letterSpacing: 0.6,
   },
-  bookProgressMeta: { fontSize: 11, letterSpacing: 0.2 },
+  bookProgressMeta: { fontSize: 12, letterSpacing: 0.2 },
   bookNotStartedMeta: {
-    fontSize: 11, color: TOKENS.color.textTertiary,
+    fontSize: 12, color: TOKENS.color.textTertiary,
     fontWeight: TOKENS.font.weight.medium,
   },
   bookCompleteHero: {
@@ -443,7 +446,7 @@ const styles = {
     marginBottom: TOKENS.space[5],
   },
   bookCompleteKicker: {
-    fontSize: 11, fontWeight: 900,
+    fontSize: 12, fontWeight: 900,
     letterSpacing: 1.5, marginBottom: TOKENS.space[2],
   },
   bookCompleteTitle: {
@@ -468,7 +471,7 @@ const styles = {
   },
   bookCompleteContinue: {
     padding: "12px 24px", borderRadius: TOKENS.radius.full,
-    background: TOKENS.color.text, color: "#fff",
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press, color: "#fff",
     border: "none", cursor: "pointer",
     fontSize: TOKENS.font.size.sm, fontWeight: TOKENS.font.weight.bold,
   },

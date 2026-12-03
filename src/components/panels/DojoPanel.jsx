@@ -5,6 +5,7 @@ import { TOKENS } from "../../styles/tokens";
 import { getTodayStr } from "../../utils";
 import { EXERCISE_LIBRARY } from "../../data/exerciseLibrary";
 import { EXERCISE_PROGRAMS } from "../../data/exercisePrograms";
+import { Emoji } from "../shared/Emoji";
 
 const TEMPLATES = [
   {
@@ -479,7 +480,7 @@ export default function DojoPanel({ state, save, onClose }) {
         <div style={styles.body}>
           {recentWorkouts.length === 0 ? (
             <div style={styles.emptyState}>
-              <div style={styles.emptyIcon}>🏋️</div>
+              <div style={styles.emptyIcon}><Emoji e="🏋️" size="1.1em" /></div>
               <div style={styles.emptyTitle}>No workouts logged yet</div>
               <div style={styles.emptyBody}>Pick a quick workout or a structured program from the Dojo to log your first session.</div>
             </div>
@@ -519,7 +520,7 @@ export default function DojoPanel({ state, save, onClose }) {
           <button onClick={() => { setView("home"); setActiveProgram(null); }} style={styles.backBtn} aria-label="Close">
             <ChevronLeft size={20} color={TOKENS.color.text} />
           </button>
-          <span style={{ fontSize: 22 }}>{activeProgram.icon}</span>
+          <Emoji e={activeProgram.icon} size={38} />
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={styles.headerTitle}>{activeProgram.title}</div>
             <div style={styles.headerSub}>{activeProgram.duration} · {activeProgram.frequency} · {activeProgram.level}</div>
@@ -627,7 +628,7 @@ export default function DojoPanel({ state, save, onClose }) {
           <div style={styles.programGrid}>
             {EXERCISE_PROGRAMS.map((p) => (
               <button key={p.id} onClick={() => { setActiveProgram(p); setView("program-detail"); }} style={styles.programCard}>
-                <div style={styles.programIcon}>{p.icon}</div>
+                <div style={styles.programIcon}><Emoji e={p.icon} size="1.1em" /></div>
                 <div style={styles.programInfo}>
                   <div style={styles.programTitle}>{p.title}</div>
                   <div style={styles.programSub}>{p.subtitle}</div>
@@ -695,7 +696,9 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: TOKENS.space[3],
-    padding: TOKENS.space[5],
+    paddingRight: TOKENS.space[5],
+    paddingBottom: TOKENS.space[5],
+    paddingLeft: TOKENS.space[5],
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -729,7 +732,7 @@ const styles = {
     padding: "8px 16px",
     borderRadius: TOKENS.radius.md,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: "#fff",
     fontSize: TOKENS.font.size.sm,
     fontWeight: TOKENS.font.weight.bold,
@@ -801,16 +804,16 @@ const styles = {
   programCard: {
     display: "flex", alignItems: "center", gap: TOKENS.space[4],
     padding: TOKENS.space[4],
-    background: "linear-gradient(135deg, rgba(239,68,68,0.06) 0%, rgba(249,115,22,0.04) 100%)",
-    border: "1px solid rgba(239,68,68,0.15)",
+    background: TOKENS.color.surface,
+    border: `1px solid ${TOKENS.color.border}`,
     borderRadius: TOKENS.radius.lg,
     cursor: "pointer",
   },
+
   programIcon: {
-    width: 44, height: 44, borderRadius: TOKENS.radius.md,
-    background: "rgba(239,68,68,0.12)",
+    width: 64, height: 64, borderRadius: TOKENS.radius.lg, fontSize: 40, flexShrink: 0,
     display: "flex", alignItems: "center", justifyContent: "center",
-    fontSize: 22, flexShrink: 0,
+    background: "linear-gradient(145deg, rgba(249,115,22,0.18), rgba(239,68,68,0.10))",
   },
   programInfo: { flex: 1, textAlign: "left", minWidth: 0 },
   programTitle: {
@@ -823,7 +826,7 @@ const styles = {
   },
   programMeta: {
     display: "flex", alignItems: "center", gap: 4,
-    fontSize: 10, color: TOKENS.color.textTertiary,
+    fontSize: 11, color: TOKENS.color.textTertiary,
     fontWeight: TOKENS.font.weight.semibold,
     marginTop: 4,
   },
@@ -842,7 +845,7 @@ const styles = {
     marginBottom: TOKENS.space[3],
   },
   weekNumber: {
-    fontSize: 11, fontWeight: 900, color: "#EF4444",
+    fontSize: 12, fontWeight: 900, color: "#EF4444",
     letterSpacing: 1.2,
   },
   weekFocus: {
@@ -865,7 +868,7 @@ const styles = {
     color: TOKENS.color.text,
   },
   dayExercises: {
-    fontSize: 11, color: TOKENS.color.textTertiary,
+    fontSize: 12, color: TOKENS.color.textTertiary,
     marginTop: 3, lineHeight: 1.4,
   },
   doneCard: {
@@ -939,7 +942,7 @@ const styles = {
   },
   setHeaderLabel: {
     flex: 1,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: TOKENS.font.weight.semibold,
     color: TOKENS.color.textTertiary,
     textTransform: "uppercase",
@@ -1016,9 +1019,8 @@ const styles = {
     padding: `${TOKENS.space[9]}px ${TOKENS.space[5]}px`,
   },
   emptyIcon: {
-    fontSize: 48,
+    fontSize: 80,
     marginBottom: TOKENS.space[3],
-    opacity: 0.6,
   },
   emptyTitle: {
     fontSize: TOKENS.font.size.md,

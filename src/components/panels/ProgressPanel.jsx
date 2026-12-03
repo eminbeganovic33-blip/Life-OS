@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, TrendingUp } from "lucide-react";
 import { TOKENS, DOMAIN_COLORS } from "../../styles/tokens";
-import { getTodayStr, daysBetween, getDayQuests } from "../../utils";
+import { daysBetween, getDayQuests } from "../../utils";
 import { questIdMatchesCategory } from "../../utils/helpers";
 import { CATEGORIES } from "../../data/categories";
+import { Emoji } from "../shared/Emoji";
 
 function getDateKey(d) {
   const y = d.getFullYear();
@@ -13,8 +14,7 @@ function getDateKey(d) {
   return `${y}-${m}-${day}`;
 }
 
-export default function ProgressPanel({ state, save, onClose }) {
-  const today = getTodayStr();
+export default function ProgressPanel({ state, onClose }) {
   const dayNumber = state.startDate ? daysBetween(state.startDate) + 1 : 1;
 
   // Last 7 days bar chart
@@ -218,7 +218,7 @@ export default function ProgressPanel({ state, save, onClose }) {
             <div style={styles.sectionLabel}>Domain consistency</div>
             {categoryStats.slice(0, 8).map((cat) => (
               <div key={cat.id} style={styles.catRow}>
-                <span style={{ fontSize: 16 }}>{cat.icon}</span>
+                <Emoji e={cat.icon} size={28} />
                 <span style={styles.catLabel}>{cat.label}</span>
                 <div style={styles.catBar}>
                   <div style={{
@@ -275,7 +275,9 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: TOKENS.space[3],
-    padding: TOKENS.space[5],
+    paddingRight: TOKENS.space[5],
+    paddingBottom: TOKENS.space[5],
+    paddingLeft: TOKENS.space[5],
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -386,7 +388,7 @@ const styles = {
     justifyContent: "flex-end",
   },
   heatLegendLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: TOKENS.color.textTertiary,
   },
   trendChart: {
@@ -419,7 +421,7 @@ const styles = {
     transition: "height 0.4s ease",
   },
   trendLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: TOKENS.color.textTertiary,
     fontWeight: TOKENS.font.weight.medium,
   },

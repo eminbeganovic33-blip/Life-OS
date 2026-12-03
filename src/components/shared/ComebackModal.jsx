@@ -1,9 +1,14 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Sunrise } from "lucide-react";
-import { TOKENS } from "../../styles/tokens";
 
-export default function ComebackModal({ missedDays, onDismiss }) {
+import { TOKENS } from "../../styles/tokens";
+import { Emoji } from "./Emoji";
+
+export default function ComebackModal({ missedDays, onDismiss, prevStreak = 0, onLogOne, onRestoreHalf }) {
   if (!missedDays || missedDays <= 0) return null;
+
+  const halfStreak = Math.floor(prevStreak / 2);
+  // Actionable re-entry is only offered when the caller wires the handlers.
+  const actionable = typeof onLogOne === "function";
 
   return (
     <AnimatePresence>
@@ -30,7 +35,7 @@ export default function ComebackModal({ missedDays, onDismiss }) {
             transition={{ type: "spring", stiffness: 220, damping: 18, delay: 0.1 }}
             style={styles.badge}
           >
-            <Sunrise size={32} color="#fff" strokeWidth={2.2} />
+            <Emoji e="🌅" size={60} />
           </motion.div>
 
           <div style={styles.kicker}>WELCOME BACK</div>
@@ -43,7 +48,19 @@ export default function ComebackModal({ missedDays, onDismiss }) {
           <div style={styles.quote}>
             "Fall seven times, stand up eight."
           </div>
-          <button onClick={onDismiss} style={styles.btn}>Resume Protocol</button>
+          {actionable ? (
+            <>
+              <button onClick={onLogOne} style={styles.btn}>Log just one thing today</button>
+              {prevStreak >= 4 && (
+                <button onClick={onRestoreHalf} style={styles.btnSecondary}>
+                  Restart at a {halfStreak}-day streak
+                </button>
+              )}
+              <button onClick={onDismiss} style={styles.btnText}>Just resume</button>
+            </>
+          ) : (
+            <button onClick={onDismiss} style={styles.btn}>Resume Protocol</button>
+          )}
         </motion.div>
       </motion.div>
     </AnimatePresence>
@@ -60,7 +77,7 @@ const styles = {
   card: {
     position: "relative",
     width: "100%", maxWidth: 340,
-    background: "#fff",
+    background: TOKENS.color.surfaceElevated,
     borderRadius: TOKENS.radius.xl,
     padding: "56px 28px 28px",
     textAlign: "center",
@@ -82,7 +99,7 @@ const styles = {
     position: "relative", zIndex: 1,
   },
   kicker: {
-    fontSize: 11, fontWeight: 900,
+    fontSize: 12, fontWeight: 900,
     color: "#F97316", letterSpacing: 1.5,
     marginBottom: 4,
   },
@@ -110,10 +127,33 @@ const styles = {
     padding: "14px",
     borderRadius: TOKENS.radius.lg,
     border: "none",
-    background: TOKENS.color.text,
+    background: TOKENS.color.primary, boxShadow: TOKENS.shadow.press,
     color: "#fff",
     fontSize: TOKENS.font.size.md,
     fontWeight: TOKENS.font.weight.bold,
+    cursor: "pointer",
+  },
+  btnSecondary: {
+    width: "100%",
+    padding: "12px",
+    marginTop: TOKENS.space[2],
+    borderRadius: TOKENS.radius.lg,
+    border: `1px solid ${TOKENS.color.border}`,
+    background: "transparent",
+    color: TOKENS.color.text,
+    fontSize: TOKENS.font.size.sm,
+    fontWeight: TOKENS.font.weight.bold,
+    cursor: "pointer",
+  },
+  btnText: {
+    width: "100%",
+    padding: "10px",
+    marginTop: TOKENS.space[2],
+    border: "none",
+    background: "transparent",
+    color: TOKENS.color.textTertiary,
+    fontSize: TOKENS.font.size.sm,
+    fontWeight: TOKENS.font.weight.medium,
     cursor: "pointer",
   },
 };

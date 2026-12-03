@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { TOKENS } from "../../styles/tokens";
+import { Emoji } from "./Emoji";
 
 export const ANNIVERSARY_DAYS = [30, 100, 365];
 
@@ -46,7 +47,7 @@ export default function AnniversaryModal({ day, onDismiss }) {
         transition={{ type: "spring", stiffness: 280, damping: 20 }}
         style={{
           ...styles.modal,
-          background: `linear-gradient(135deg, ${c.color}15 0%, #FFFFFF 50%)`,
+          background: `linear-gradient(135deg, ${c.color}22 0%, transparent 55%), var(--c-surface-elevated)`,
           border: `2px solid ${c.color}40`,
         }}
         onClick={(e) => e.stopPropagation()}
@@ -69,7 +70,7 @@ export default function AnniversaryModal({ day, onDismiss }) {
             position: "relative", zIndex: 1,
           }}
         >
-          <span style={{ fontSize: 56 }}>{c.emoji}</span>
+          <Emoji e={c.emoji} size={72} />
         </motion.div>
         <div style={{ ...styles.day, color: c.color }}>DAY {day}</div>
         <div style={styles.title}>{c.title}</div>
@@ -115,7 +116,7 @@ const styles = {
     margin: `0 auto ${TOKENS.space[5]}px`,
   },
   day: {
-    fontSize: 11, fontWeight: 900, letterSpacing: 1.4,
+    fontSize: 12, fontWeight: 900, letterSpacing: 1.4,
   },
   title: {
     fontSize: 32, fontWeight: 900, color: TOKENS.color.text,

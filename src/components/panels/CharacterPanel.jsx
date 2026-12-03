@@ -6,6 +6,7 @@ import {
   getCharacterStats, getCharacterTier, getAllDomainMasteries, STAT_META,
 } from "../../utils/character";
 import { renderAnimalAvatar } from "../shared/AnimalAvatars";
+import { Emoji } from "../shared/Emoji";
 
 // SVG radar chart with 5 axes
 function RadarChart({ stats, color, max }) {
@@ -84,7 +85,7 @@ function RadarChart({ stats, color, max }) {
             dominantBaseline="middle"
             fontSize="14"
           >
-            {meta.icon}
+            <Emoji e={meta.icon} size="1.1em" />
           </text>
         );
       })}
@@ -120,14 +121,15 @@ export default function CharacterPanel({ state, onClose }) {
         {/* Hero */}
         <div style={{
           ...styles.hero,
-          background: `linear-gradient(135deg, ${tier.color}18 0%, ${tier.color}04 100%)`,
-          borderColor: `${tier.color}30`,
+          background: TOKENS.color.surface,
+          border: `1px solid ${TOKENS.color.border}`,
+          borderLeft: `3px solid ${tier.color}`,
         }}>
           <div style={styles.avatarBig}>
             {state.avatar ? (
               renderAnimalAvatar(state.avatar, 88)
             ) : (
-              <span style={{ fontSize: 56 }}>{tier.emoji}</span>
+              <Emoji e={tier.emoji} size={96} />
             )}
           </div>
           <div style={{ ...styles.tierLabel, color: tier.color }}>{tier.label}</div>
@@ -155,7 +157,7 @@ export default function CharacterPanel({ state, onClose }) {
             return (
               <div key={key} style={styles.statRow}>
                 <div style={styles.statRowTop}>
-                  <span style={{ fontSize: 18 }}>{meta.icon}</span>
+                  <Emoji e={meta.icon} size={32} />
                   <span style={styles.statName}>{meta.label}</span>
                   <span style={{ ...styles.statValue, color: meta.color }}>{value}</span>
                 </div>
@@ -215,12 +217,14 @@ const styles = {
   },
   header: {
     display: "flex", alignItems: "center", gap: TOKENS.space[3],
-    padding: TOKENS.space[5],
+    paddingRight: TOKENS.space[5],
+    paddingBottom: TOKENS.space[5],
+    paddingLeft: TOKENS.space[5],
     paddingTop: `max(${TOKENS.space[5]}px, env(safe-area-inset-top))`,
     borderBottomWidth: 1, borderBottomStyle: "solid",
     borderBottomColor: TOKENS.color.border,
   },
-  backBtn: { background: "none", border: "none", cursor: "pointer", padding: 4 },
+  backBtn: { background: "none", border: "none", cursor: "pointer", padding: 10, margin: -6, display: "flex", alignItems: "center", justifyContent: "center" },
   title: {
     fontSize: TOKENS.font.size.lg, fontWeight: TOKENS.font.weight.bold,
     color: TOKENS.color.text,
@@ -263,7 +267,7 @@ const styles = {
   },
   statBarFill: { height: "100%" },
   statSource: {
-    fontSize: 10, color: TOKENS.color.textTertiary,
+    fontSize: 11, color: TOKENS.color.textTertiary,
     marginTop: 4, fontStyle: "italic",
   },
   masterySection: { marginBottom: TOKENS.space[6] },
@@ -288,6 +292,6 @@ const styles = {
   },
   masteryFill: { height: "100%", transition: "width 0.4s ease" },
   masteryMeta: {
-    fontSize: 10, color: TOKENS.color.textTertiary, marginTop: 4,
+    fontSize: 11, color: TOKENS.color.textTertiary, marginTop: 4,
   },
 };
